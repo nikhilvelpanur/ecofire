@@ -64,9 +64,12 @@ def base_features():
     return [
         "fire_freq", "fire_history_1yr",
         "lat", "lon", "elevation_m", "slope_deg", "forest_fraction",
+        "dist_to_settlement_km", "dist_to_town_km",
+        "pop_within_5km", "n_settlements_5km", "nightlight_mean",
         "ndvi_mean", "ndvi_diff_4w",
         "vpd_mean", "days_no_rain", "precip_cumul_30d", "rh_mean",
         "temp_max_c", "wind_speed_mean",
+        "fire_neighbor_1w", "fire_neighbor_2w", "fire_radius_5km_2w",
         "week_sin", "week_cos",
     ]
 
@@ -101,7 +104,7 @@ def add_interaction_features(df, variant="v1"):
         df["cumul_dry"] = df["precip_cumul_30d"].clip(upper=100) * (-1) + 100
         extra.append("cumul_dry")
 
-    if variant == "v3":
+    if variant in ("v3", "v4"):
         # Geography × dryness
         df["geo_dry"] = df["elevation_m"] * df["forest_fraction"] * df["vpd_mean"] / 1000
         extra.append("geo_dry")
@@ -118,6 +121,31 @@ def add_interaction_features(df, variant="v1"):
             (1 - df["ndvi_mean"].clip(0, 1)) * 5
         )
         extra.append("fire_risk_idx")
+
+    if variant == "v4":
+        # Settlement proximity × fire history (anthropogenic ignition)
+        df["settle_x_freq"] = df["fire_freq"] / (df["dist_to_settlement_km"].clip(lower=0.1))
+        extra.append("settle_x_freq")
+
+        # Population pressure × dryness
+        df["pop_x_dry"] = np.log1p(df["pop_within_5km"]) * df["vpd_mean"]
+        extra.append("pop_x_dry")
+
+        # Contagion × weather (fire spreading in fire weather)
+        df["contagion_x_weather"] = df["fire_radius_5km_2w"] * df["fire_weather"]
+        extra.append("contagion_x_weather")
+
+        # Neighbor fire × NDVI (spreading into dry vegetation)
+        df["contagion_x_dry_veg"] = df["fire_neighbor_2w"] * (1 - df["ndvi_mean"].clip(0, 1))
+        extra.append("contagion_x_dry_veg")
+
+        # Human pressure index (composite)
+        df["human_pressure"] = (
+            np.log1p(df["pop_within_5km"]) / 10 +
+            df["nightlight_mean"] +
+            1.0 / (df["dist_to_settlement_km"].clip(lower=0.1))
+        )
+        extra.append("human_pressure")
 
     return df, extra
 
@@ -189,7 +217,7 @@ def run_experiment(train_df, val_df, cell_fire_freq, config, val_years, val_week
             "reg_alpha": xgb_params.get("alpha", 0.0),
             "num_leaves": 2 ** xgb_params.get("max_depth", 6) - 1,
             "verbose": -1,
-            "device": "gpu",
+            "device": "cpu",  # T4 GPU lacks OpenCL for LightGBM
         }
 
         dtrain = lgb.Dataset(X_train, label=y_train, feature_name=feature_cols)
@@ -359,8 +387,8 @@ def main():
     print(f"{'='*70}")
 
     feat_configs = []
-    for variant in ["base", "v1", "v2", "v3"]:
-        for top_n in [best_top_n - 50, best_top_n, best_top_n + 50, best_top_n + 100]:
+    for variant in ["base", "v1", "v2", "v3", "v4"]:
+        for top_n in [best_top_n - 100, best_top_n - 50, best_top_n, best_top_n + 100, best_top_n + 200]:
             if top_n < 100:
                 continue
             feat_configs.append({
@@ -395,7 +423,7 @@ def main():
     print(f"{'='*70}")
 
     lgbm_configs = []
-    for variant in ["base", "v1", "v2"]:
+    for variant in ["base", "v2", "v4"]:
         for top_n in [best_top_n - 50, best_top_n, best_top_n + 100]:
             if top_n < 100:
                 continue

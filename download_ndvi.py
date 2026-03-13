@@ -14,7 +14,31 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
+try:
+    import boto3
+    S3_ENABLED = True
+except ImportError:
+    S3_ENABLED = False
+
 CACHE_DIR = Path("cache/ndvi")
+S3_BUCKET = "en-geodata-lake-01"
+S3_PREFIX = "fire/raw/ndvi"
+
+
+def push_to_s3(local_path, s3_key):
+    """Upload file to S3 data lake if boto3 is available."""
+    if not S3_ENABLED:
+        return
+    try:
+        s3 = boto3.client("s3", region_name="us-east-1")
+        s3.head_object(Bucket=S3_BUCKET, Key=s3_key)
+    except Exception:
+        try:
+            s3 = boto3.client("s3", region_name="us-east-1")
+            s3.upload_file(str(local_path), S3_BUCKET, s3_key)
+            print(f"    → S3: {s3_key}")
+        except Exception as e:
+            print(f"    → S3 upload failed: {e}")
 GRID_DIR = Path("grid")
 DATA_DIR = Path("data")
 BBOX = (73.8, 11.3, 78.7, 18.6)  # west, south, east, north
@@ -147,6 +171,7 @@ def download_ndvi():
             result.to_parquet(cache_file, index=False)
             valid = (~np.isnan(ndvi_values)).sum()
             print(f"{n_images} images → {valid}/{len(grid_df)} cells")
+            push_to_s3(cache_file, f"{S3_PREFIX}/{cache_file.name}")
 
     print("\nNDVI download complete.")
 

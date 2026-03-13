@@ -1,21 +1,32 @@
-# 06 — Improvement Plan: 9% → SOTA
+# 06 — Improvement Plan: 9% → 30%+
 
-## Current State
+## Current State (11 Mar 2026, evening)
 
-- **Precision@50 = 9.00%** (val), 5.31% (test)
+- **Precision@50 = 9.08%** (val, ensemble_top3), 5.31% (test, single model)
 - ~4.5 of 50 flagged cells actually burn per week
-- +21.9% over naive baseline, but not operationally useful
-- **Target: 25-30%** for deployment to Karnataka Forest Department
+- +22.9% over naive baseline, but not operationally useful
+- **Target: 30%+** for deployment to Karnataka Forest Department
+- **458 experiments across 3 sweeps** — confirmed data-limited, not model-limited
 
 ## Diagnosis: Why We're Stuck at 9%
 
-Three bottlenecks, in order of impact:
+**Updated after 458 experiments + landscape study of 33 papers.**
 
-1. **No human geography** — `dist_to_settlement_km` is a constant 5.0 placeholder. Most Indian forest fires are anthropogenic (slash-and-burn, NTFP collection, encroachment). Settlement proximity, road access, and population pressure are primary ignition predictors.
+Three bottlenecks, validated empirically:
 
-2. **No spatial fire contagion** — fires cluster and propagate. The model has no feature for "did a nearby cell burn recently?" This is arguably the strongest short-term predictor.
+1. **ERA5 too coarse (30km)** — all cells in a 30km block get identical weather. Within a 600-cell candidate pool, ~20 ERA5 pixels provide weather variation. Can't distinguish which cell burns.
 
-3. **ERA5 too coarse** — 30km weather can't discriminate between 1km cells. All cells in a 30km pixel get identical weather scores.
+2. **NDVI only monthly** — fires ignite after 1-2 weeks of rapid drying. Monthly composites smear the signal across 4 weeks. The drying window is invisible.
+
+3. **No fuel moisture data** — NDVI measures greenness (chlorophyll), not water content. Dead fuel moisture is the #1 physical driver of ignition (ECMWF PoF paper, Nature Comms 2025).
+
+**What did NOT help** (tried and ruled out):
+- SHRUG human geography (settlement distance, population, nightlights) — zero lift within candidates
+- Fire contagion (neighbor fires 1-2 weeks prior) — too sparse (1.7%) to rank
+- Ranking objective (rank:pairwise) — worse than classification (8.69% vs 8.92%)
+- LightGBM — 8.62% best, underperforms XGBoost
+- Ensembles — top models too correlated for diversity gain
+- Larger candidate pools (N>1000) — dilutes signal
 
 ## The Plan (5 Phases)
 
@@ -264,4 +275,83 @@ Published fire prediction benchmarks for comparable settings (1km, weekly, subtr
 | GFWED (Global) | Global | 25km | AUC | 0.80 |
 | **EcoFire (ours)** | **Karnataka** | **1km** | **Precision@50** | **9%** |
 
-Direct comparison is difficult (different metrics, regions, time scales), but the gap to operational utility is clear. The path through SHRUG + contagion + better vegetation data is the most likely route to 25%+.
+Direct comparison is difficult (different metrics, regions, time scales), but the gap to operational utility is clear.
+
+---
+
+## REVISED PLAN (11 Mar 2026 evening)
+
+### What Changed
+
+After 458 experiments confirmed the 9% ceiling, a landscape study of 33 papers, and a commercial data review, the plan is revised:
+
+- Phases 1-2 (SHRUG + contagion) are **done** — they didn't help
+- Phase 3 is **expanded** to include three new free data sources (ERA5-Land, SMAP, CEMS FWI) — all downloading now
+- Phase 4 (weekly NDVI + LSWI) remains critical
+- Phase 5 (model architecture) deferred until data improvements land
+
+### Phase 3 (REVISED): ERA5-Land + SMAP + CEMS FWI
+
+**Status: DOWNLOADING (11 Mar 2026 evening)**
+
+Three new data sources being downloaded in parallel:
+
+| Source | Script | Resolution | Variables | Size/month |
+|--------|--------|-----------|-----------|------------|
+| ERA5-Land (CDS) | `download_era5land.py` | 9km | weather + soil_moisture (4 layers) + soil_temp + LAI | ~7 MB |
+| SMAP (GEE) | `download_smap.py` | 9km daily | soil_moisture_am (mean + min per month) | ~2 MB |
+| CEMS FWI (EWDS) | `download_fwi.py` | 8km | FWI, FFMC, DMC, DC, ISI, BUI | ~115 MB (global) |
+
+**New features (~10):**
+- `swvl1`–`swvl4` (soil moisture at 7cm, 28cm, 100cm, 289cm from ERA5-Land)
+- `stl1` (soil temperature from ERA5-Land)
+- `lai_high`, `lai_low` (leaf area index from ERA5-Land)
+- `smap_sm_mean`, `smap_sm_min` (SMAP surface soil moisture)
+- `fwi`, `ffmc`, `dmc`, `dc` (fire weather/fuel moisture indices from CEMS)
+
+**Why these matter:**
+1. **ERA5-Land 9km replaces ERA5 30km** — 3× spatial resolution. Within a 600-cell candidate pool, ~180 ERA5-Land pixels (vs ~20 ERA5 pixels) → much more weather variation for the model.
+2. **Soil moisture at 4 depths** — direct proxy for fuel moisture. The ECMWF PoF paper (Nature Comms 2025) found fuel moisture was their single biggest improvement.
+3. **SMAP at 1km** — daily surface soil moisture. Most correlated with dead fuel moisture, the #1 physical driver of fire ignition.
+4. **FWI system indices** — encode decades of Canadian/Australian/US fire science into composite features. FFMC tracks fine fuel drying (daily), DC tracks deep drought (~52-day lag).
+
+**Expected impact:** +5-10 percentage points → 14-19% P@50
+
+### Phase 4 (UNCHANGED): Weekly NDVI + LSWI
+
+After Phase 3 results are in:
+- Use HLS (Harmonized Landsat-Sentinel) for weekly NDVI at 30m via GEE
+- Add LSWI (Land Surface Water Index) from Sentinel-2 SWIR bands
+- Add ECOSTRESS evaporative stress index if available
+
+**Expected impact:** +3-6% → 17-25% P@50
+
+### Phase 5: Model Architecture
+
+After data upgrades:
+- Temporal sequences (4-week feature windows per cell)
+- Spatial graph features (neighbor aggregations)
+- Fix dynamic candidates bug
+- Potentially LambdaRank with new features
+
+**Expected impact:** +1-3% → 18-28% P@50
+
+### Revised Projected Stack
+
+| Phase | P@50 (estimated) | Status |
+|-------|-----------------|--------|
+| Current | 9.08% | Done (458 experiments) |
+| Phase 3: ERA5-Land + SMAP + FWI | 14-19% | **Downloading** |
+| Phase 4: Weekly NDVI + LSWI | 17-25% | Planned |
+| Phase 5: Model architecture | 20-28% | Planned |
+| Stretch: Planet SWC / Pixxel LFMC | 25-30%+ | Grant-funded |
+
+### EWDS API Notes (for FWI)
+
+- CEMS fire datasets migrated from CDS to EWDS (Sep 2024)
+- URL: `https://ewds.climate.copernicus.eu/api`
+- Separate credentials from CDS — needs ECMWF account + EWDS personal access token
+- MARS backend doesn't support area subsetting → download global, crop locally
+- Required params: `grid: "0.25/0.25"`, `area_group: "global"`, `system_version: "4_1"`, `dataset_type: "consolidated_dataset"`
+- Format: GRIB (not NetCDF available for area subset)
+- Licence must be accepted at: `https://ewds.climate.copernicus.eu/datasets/cems-fire-historical-v1?tab=download#manage-licences`

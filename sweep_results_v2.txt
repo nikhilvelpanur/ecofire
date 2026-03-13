@@ -1,0 +1,291 @@
+======================================================================
+ECOFIRE OVERNIGHT EXPERIMENT SWEEP
+======================================================================
+
+Loading data...
+Train: 10440000 rows (0.3063% fire)
+Val:   1040000 rows (0.5994% fire)
+Test:  1040000 rows (0.0674% fire)
+
+Naive baseline: precision@50 = 0.0738
+
+======================================================================
+PHASE 1: Hyperparameter sweep
+======================================================================
+  [  1/60] xgb_N200_d4_lr0.02: p@50=0.0723 r@50=0.0426 rounds=7 (11.0s)
+  [  2/60] xgb_N200_d4_lr0.05: p@50=0.0723 r@50=0.0433 rounds=7 (7.7s)
+  [  3/60] xgb_N200_d4_lr0.1: p@50=0.0669 r@50=0.0406 rounds=93 (7.8s)
+  [  4/60] xgb_N200_d5_lr0.02: p@50=0.0669 r@50=0.0411 rounds=516 (9.7s)
+  [  5/60] xgb_N200_d5_lr0.05: p@50=0.0692 r@50=0.0417 rounds=107 (8.5s)
+  [  6/60] xgb_N200_d5_lr0.1: p@50=0.0677 r@50=0.0405 rounds=8 (8.2s)
+  [  7/60] xgb_N200_d6_lr0.02: p@50=0.0692 r@50=0.0416 rounds=142 (9.1s)
+  [  8/60] xgb_N200_d6_lr0.05: p@50=0.0677 r@50=0.0408 rounds=469 (9.5s)
+  [  9/60] xgb_N200_d6_lr0.1: p@50=0.0662 r@50=0.0409 rounds=7 (9.4s)
+  [ 10/60] xgb_N200_d7_lr0.02: p@50=0.0669 r@50=0.0408 rounds=39 (8.4s)
+  [ 11/60] xgb_N200_d7_lr0.05: p@50=0.0669 r@50=0.0408 rounds=92 (9.6s)
+  [ 12/60] xgb_N200_d7_lr0.1: p@50=0.0631 r@50=0.0386 rounds=33 (8.4s)
+  [ 13/60] xgb_N250_d4_lr0.02: p@50=0.0723 r@50=0.0418 rounds=8 (9.0s)
+  [ 14/60] xgb_N250_d4_lr0.05: p@50=0.0708 r@50=0.0428 rounds=129 (8.6s)
+  [ 15/60] xgb_N250_d4_lr0.1: p@50=0.0746 r@50=0.0437 rounds=9 (9.7s)
+  [ 16/60] xgb_N250_d5_lr0.02: p@50=0.0738 r@50=0.0432 rounds=66 (8.5s)
+  [ 17/60] xgb_N250_d5_lr0.05: p@50=0.0715 r@50=0.0424 rounds=185 (8.7s)
+  [ 18/60] xgb_N250_d5_lr0.1: p@50=0.0646 r@50=0.0401 rounds=193 (8.4s)
+  [ 19/60] xgb_N250_d6_lr0.02: p@50=0.0723 r@50=0.0421 rounds=12 (7.6s)
+  [ 20/60] xgb_N250_d6_lr0.05: p@50=0.0708 r@50=0.0421 rounds=137 (10.0s)
+  [ 21/60] xgb_N250_d6_lr0.1: p@50=0.0715 r@50=0.0431 rounds=41 (8.2s)
+  [ 22/60] xgb_N250_d7_lr0.02: p@50=0.0715 r@50=0.0421 rounds=153 (8.9s)
+  [ 23/60] xgb_N250_d7_lr0.05: p@50=0.0715 r@50=0.0418 rounds=258 (8.6s)
+  [ 24/60] xgb_N250_d7_lr0.1: p@50=0.0662 r@50=0.0408 rounds=63 (8.6s)
+  [ 25/60] xgb_N300_d4_lr0.02: p@50=0.0838 r@50=0.0437 rounds=535 (8.5s)
+  [ 26/60] xgb_N300_d4_lr0.05: p@50=0.0777 r@50=0.0420 rounds=231 (8.3s)
+  [ 27/60] xgb_N300_d4_lr0.1: p@50=0.0823 r@50=0.0422 rounds=204 (8.7s)
+  [ 28/60] xgb_N300_d5_lr0.02: p@50=0.0808 r@50=0.0421 rounds=145 (9.1s)
+  [ 29/60] xgb_N300_d5_lr0.05: p@50=0.0808 r@50=0.0418 rounds=180 (8.3s)
+  [ 30/60] xgb_N300_d5_lr0.1: p@50=0.0808 r@50=0.0429 rounds=43 (7.7s)
+  [ 31/60] xgb_N300_d6_lr0.02: p@50=0.0792 r@50=0.0417 rounds=533 (9.6s)
+  [ 32/60] xgb_N300_d6_lr0.05: p@50=0.0800 r@50=0.0422 rounds=25 (7.9s)
+  [ 33/60] xgb_N300_d6_lr0.1: p@50=0.0800 r@50=0.0421 rounds=16 (7.5s)
+  [ 34/60] xgb_N300_d7_lr0.02: p@50=0.0823 r@50=0.0416 rounds=318 (9.7s)
+  [ 35/60] xgb_N300_d7_lr0.05: p@50=0.0808 r@50=0.0417 rounds=35 (8.6s)
+  [ 36/60] xgb_N300_d7_lr0.1: p@50=0.0769 r@50=0.0405 rounds=54 (8.2s)
+  [ 37/60] xgb_N400_d4_lr0.02: p@50=0.0785 r@50=0.0417 rounds=460 (9.3s)
+  [ 38/60] xgb_N400_d4_lr0.05: p@50=0.0862 r@50=0.0420 rounds=397 (8.2s)
+  [ 39/60] xgb_N400_d4_lr0.1: p@50=0.0831 r@50=0.0404 rounds=391 (8.6s)
+  [ 40/60] xgb_N400_d5_lr0.02: p@50=0.0869 r@50=0.0431 rounds=472 (8.7s)
+  [ 41/60] xgb_N400_d5_lr0.05: p@50=0.0862 r@50=0.0420 rounds=290 (8.1s)
+  [ 42/60] xgb_N400_d5_lr0.1: p@50=0.0792 r@50=0.0419 rounds=50 (9.0s)
+  [ 43/60] xgb_N400_d6_lr0.02: p@50=0.0854 r@50=0.0422 rounds=665 (10.2s)
+  [ 44/60] xgb_N400_d6_lr0.05: p@50=0.0792 r@50=0.0397 rounds=386 (9.2s)
+  [ 45/60] xgb_N400_d6_lr0.1: p@50=0.0769 r@50=0.0405 rounds=191 (8.3s)
+  [ 46/60] xgb_N400_d7_lr0.02: p@50=0.0831 r@50=0.0420 rounds=8 (7.7s)
+  [ 47/60] xgb_N400_d7_lr0.05: p@50=0.0800 r@50=0.0403 rounds=295 (8.5s)
+  [ 48/60] xgb_N400_d7_lr0.1: p@50=0.0808 r@50=0.0408 rounds=34 (7.8s)
+  [ 49/60] xgb_N500_d4_lr0.02: p@50=0.0838 r@50=0.0429 rounds=326 (9.4s)
+  [ 50/60] xgb_N500_d4_lr0.05: p@50=0.0846 r@50=0.0418 rounds=348 (9.2s)
+  [ 51/60] xgb_N500_d4_lr0.1: p@50=0.0815 r@50=0.0420 rounds=94 (8.8s)
+  [ 52/60] xgb_N500_d5_lr0.02: p@50=0.0831 r@50=0.0412 rounds=646 (10.1s)
+  [ 53/60] xgb_N500_d5_lr0.05: p@50=0.0846 r@50=0.0419 rounds=274 (8.1s)
+  [ 54/60] xgb_N500_d5_lr0.1: p@50=0.0800 r@50=0.0393 rounds=249 (9.4s)
+  [ 55/60] xgb_N500_d6_lr0.02: p@50=0.0823 r@50=0.0399 rounds=758 (12.5s)
+  [ 56/60] xgb_N500_d6_lr0.05: p@50=0.0854 r@50=0.0413 rounds=192 (9.9s)
+  [ 57/60] xgb_N500_d6_lr0.1: p@50=0.0777 r@50=0.0407 rounds=78 (8.2s)
+  [ 58/60] xgb_N500_d7_lr0.02: p@50=0.0854 r@50=0.0415 rounds=157 (9.0s)
+  [ 59/60] xgb_N500_d7_lr0.05: p@50=0.0762 r@50=0.0396 rounds=202 (9.0s)
+  [ 60/60] xgb_N500_d7_lr0.1: p@50=0.0815 r@50=0.0410 rounds=109 (9.5s)
+
+Best HP: xgb_N400_d5_lr0.02 → p@50=0.0869
+
+======================================================================
+PHASE 2: Feature engineering variants
+======================================================================
+  [  1/25] feat_base_N300: p@50=0.0808 r@50=0.0421 (9.6s)
+        top: ndvi_mean:918, precip_cumul_30d:856, days_no_rain:666
+  [  2/25] feat_base_N350: p@50=0.0785 r@50=0.0415 (9.9s)
+        top: ndvi_mean:760, days_no_rain:571, fire_freq:558
+  [  3/25] feat_base_N400: p@50=0.0869 r@50=0.0431 (9.8s)
+        top: fire_freq:573, precip_cumul_30d:548, days_no_rain:524
+  [  4/25] feat_base_N500: p@50=0.0831 r@50=0.0412 (10.0s)
+        top: precip_cumul_30d:768, days_no_rain:703, fire_freq:697
+  [  5/25] feat_base_N600: p@50=0.0862 r@50=0.0420 (9.7s)
+        top: precip_cumul_30d:1102, days_no_rain:981, fire_freq:756
+  [  6/25] feat_v1_N300: p@50=0.0785 r@50=0.0415 (9.8s)
+        top: fire_freq:517, dry_veg:438, ndvi_mean:344
+  [  7/25] feat_v1_N350: p@50=0.0831 r@50=0.0421 (8.9s)
+        top: dry_veg:777, ndvi_mean:653, fire_freq:580
+  [  8/25] feat_v1_N400: p@50=0.0823 r@50=0.0415 (10.7s)
+        top: fire_freq:522, dry_veg:497, fire_radius_5km_2w:297
+  [  9/25] feat_v1_N500: p@50=0.0831 r@50=0.0418 (9.7s)
+        top: fire_freq:702, dry_veg:622, precip_cumul_30d:607
+  [ 10/25] feat_v1_N600: p@50=0.0900 r@50=0.0414 (12.8s)
+        top: fire_freq:642, precip_cumul_30d:527, days_no_rain:456
+  [ 11/25] feat_v2_N300: p@50=0.0800 r@50=0.0421 (9.1s)
+        top: fire_weather:1282, fire_freq:638, cumul_dry:415
+  [ 12/25] feat_v2_N350: p@50=0.0808 r@50=0.0420 (8.9s)
+        top: fire_weather:1132, fire_freq:622, week_cos:362
+  [ 13/25] feat_v2_N400: p@50=0.0800 r@50=0.0411 (10.3s)
+        top: fire_weather:1227, fire_freq:613, week_cos:374
+  [ 14/25] feat_v2_N500: p@50=0.0831 r@50=0.0412 (10.2s)
+        top: fire_weather:1354, fire_freq:686, precip_cumul_30d:422
+  [ 15/25] feat_v2_N600: p@50=0.0862 r@50=0.0410 (12.2s)
+        top: fire_weather:873, fire_freq:697, cumul_dry:651
+  [ 16/25] feat_v3_N300: p@50=0.0831 r@50=0.0433 (9.3s)
+        top: fire_risk_idx:1005, fire_freq:394, fire_radius_5km_2w:357
+  [ 17/25] feat_v3_N350: p@50=0.0777 r@50=0.0403 (10.4s)
+        top: fire_risk_idx:971, fire_freq:386, fire_radius_5km_2w:347
+  [ 18/25] feat_v3_N400: p@50=0.0838 r@50=0.0417 (9.7s)
+        top: fire_risk_idx:1375, fire_radius_5km_2w:503, fire_freq:463
+  [ 19/25] feat_v3_N500: p@50=0.0823 r@50=0.0403 (11.7s)
+        top: fire_risk_idx:671, fire_weather:555, fire_freq:537
+  [ 20/25] feat_v3_N600: p@50=0.0877 r@50=0.0418 (10.6s)
+        top: fire_risk_idx:1027, cumul_dry:765, fire_freq:695
+  [ 21/25] feat_v4_N300: FAILED — 'fire_weather'
+  [ 22/25] feat_v4_N350: FAILED — 'fire_weather'
+  [ 23/25] feat_v4_N400: FAILED — 'fire_weather'
+  [ 24/25] feat_v4_N500: FAILED — 'fire_weather'
+  [ 25/25] feat_v4_N600: FAILED — 'fire_weather'
+
+======================================================================
+PHASE 3: LightGBM
+======================================================================
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[515]	valid_0's average_precision: 0.155996
+  [  1/9] lgbm_base_N350: p@50=0.0800 r@50=0.0410 (43.8s)
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[424]	valid_0's average_precision: 0.165523
+  [  2/9] lgbm_base_N400: p@50=0.0815 r@50=0.0413 (36.3s)
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[196]	valid_0's average_precision: 0.151522
+  [  3/9] lgbm_base_N500: p@50=0.0862 r@50=0.0428 (23.1s)
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[873]	valid_0's average_precision: 0.170759
+  [  4/9] lgbm_v2_N350: p@50=0.0785 r@50=0.0405 (78.7s)
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[718]	valid_0's average_precision: 0.174603
+  [  5/9] lgbm_v2_N400: p@50=0.0785 r@50=0.0410 (62.1s)
+Training until validation scores don't improve for 100 rounds
+Early stopping, best iteration is:
+[550]	valid_0's average_precision: 0.155629
+  [  6/9] lgbm_v2_N500: p@50=0.0846 r@50=0.0291 (49.2s)
+  [  7/9] lgbm_v4_N350: FAILED — 'fire_weather'
+  [  8/9] lgbm_v4_N400: FAILED — 'fire_weather'
+  [  9/9] lgbm_v4_N500: FAILED — 'fire_weather'
+
+======================================================================
+PHASE 4: Regularization sweep
+======================================================================
+  [  1/64] reg_g0.5_l1.0_mcw10: p@50=0.0785 (9.8s)
+  [  2/64] reg_g0.5_l1.0_mcw20: p@50=0.0823 (9.2s)
+  [  3/64] reg_g0.5_l1.0_mcw50: p@50=0.0800 (11.2s)
+  [  4/64] reg_g0.5_l1.0_mcw100: p@50=0.0869 (9.7s)
+  [  5/64] reg_g0.5_l5.0_mcw10: p@50=0.0800 (9.7s)
+  [  6/64] reg_g0.5_l5.0_mcw20: p@50=0.0846 (10.1s)
+  [  7/64] reg_g0.5_l5.0_mcw50: p@50=0.0846 (9.4s)
+  [  8/64] reg_g0.5_l5.0_mcw100: p@50=0.0877 (10.6s)
+  [  9/64] reg_g0.5_l10.0_mcw10: p@50=0.0815 (9.9s)
+  [ 10/64] reg_g0.5_l10.0_mcw20: p@50=0.0815 (10.2s)
+  [ 11/64] reg_g0.5_l10.0_mcw50: p@50=0.0838 (9.5s)
+  [ 12/64] reg_g0.5_l10.0_mcw100: p@50=0.0869 (9.3s)
+  [ 13/64] reg_g0.5_l20.0_mcw10: p@50=0.0792 (9.4s)
+  [ 14/64] reg_g0.5_l20.0_mcw20: p@50=0.0823 (8.7s)
+  [ 15/64] reg_g0.5_l20.0_mcw50: p@50=0.0823 (9.4s)
+  [ 16/64] reg_g0.5_l20.0_mcw100: p@50=0.0862 (10.1s)
+  [ 17/64] reg_g1.0_l1.0_mcw10: p@50=0.0815 (8.9s)
+  [ 18/64] reg_g1.0_l1.0_mcw20: p@50=0.0846 (8.6s)
+  [ 19/64] reg_g1.0_l1.0_mcw50: p@50=0.0831 (9.5s)
+  [ 20/64] reg_g1.0_l1.0_mcw100: p@50=0.0869 (8.8s)
+  [ 21/64] reg_g1.0_l5.0_mcw10: p@50=0.0815 (9.3s)
+  [ 22/64] reg_g1.0_l5.0_mcw20: p@50=0.0823 (9.6s)
+  [ 23/64] reg_g1.0_l5.0_mcw50: p@50=0.0846 (9.1s)
+  [ 24/64] reg_g1.0_l5.0_mcw100: p@50=0.0877 (9.6s)
+  [ 25/64] reg_g1.0_l10.0_mcw10: p@50=0.0823 (9.6s)
+  [ 26/64] reg_g1.0_l10.0_mcw20: p@50=0.0823 (10.1s)
+  [ 27/64] reg_g1.0_l10.0_mcw50: p@50=0.0831 (9.8s)
+  [ 28/64] reg_g1.0_l10.0_mcw100: p@50=0.0862 (9.0s)
+  [ 29/64] reg_g1.0_l20.0_mcw10: p@50=0.0800 (9.6s)
+  [ 30/64] reg_g1.0_l20.0_mcw20: p@50=0.0838 (9.3s)
+  [ 31/64] reg_g1.0_l20.0_mcw50: p@50=0.0815 (11.1s)
+  [ 32/64] reg_g1.0_l20.0_mcw100: p@50=0.0862 (10.1s)
+  [ 33/64] reg_g2.0_l1.0_mcw10: p@50=0.0815 (9.1s)
+  [ 34/64] reg_g2.0_l1.0_mcw20: p@50=0.0815 (9.3s)
+  [ 35/64] reg_g2.0_l1.0_mcw50: p@50=0.0831 (9.5s)
+  [ 36/64] reg_g2.0_l1.0_mcw100: p@50=0.0862 (11.7s)
+  [ 37/64] reg_g2.0_l5.0_mcw10: p@50=0.0815 (9.7s)
+  [ 38/64] reg_g2.0_l5.0_mcw20: p@50=0.0831 (9.0s)
+  [ 39/64] reg_g2.0_l5.0_mcw50: p@50=0.0838 (9.0s)
+  [ 40/64] reg_g2.0_l5.0_mcw100: p@50=0.0877 (10.1s)
+  [ 41/64] reg_g2.0_l10.0_mcw10: p@50=0.0815 (9.2s)
+  [ 42/64] reg_g2.0_l10.0_mcw20: p@50=0.0831 (10.1s)
+  [ 43/64] reg_g2.0_l10.0_mcw50: p@50=0.0808 (10.0s)
+  [ 44/64] reg_g2.0_l10.0_mcw100: p@50=0.0862 (10.1s)
+  [ 45/64] reg_g2.0_l20.0_mcw10: p@50=0.0831 (9.6s)
+  [ 46/64] reg_g2.0_l20.0_mcw20: p@50=0.0869 (11.4s)
+  [ 47/64] reg_g2.0_l20.0_mcw50: p@50=0.0854 (11.5s)
+  [ 48/64] reg_g2.0_l20.0_mcw100: p@50=0.0831 (9.4s)
+  [ 49/64] reg_g5.0_l1.0_mcw10: p@50=0.0815 (9.1s)
+  [ 50/64] reg_g5.0_l1.0_mcw20: p@50=0.0815 (9.2s)
+  [ 51/64] reg_g5.0_l1.0_mcw50: p@50=0.0846 (8.9s)
+  [ 52/64] reg_g5.0_l1.0_mcw100: p@50=0.0877 (10.0s)
+  [ 53/64] reg_g5.0_l5.0_mcw10: p@50=0.0815 (9.3s)
+  [ 54/64] reg_g5.0_l5.0_mcw20: p@50=0.0831 (9.5s)
+  [ 55/64] reg_g5.0_l5.0_mcw50: p@50=0.0815 (9.5s)
+  [ 56/64] reg_g5.0_l5.0_mcw100: p@50=0.0869 (10.4s)
+  [ 57/64] reg_g5.0_l10.0_mcw10: p@50=0.0838 (10.9s)
+  [ 58/64] reg_g5.0_l10.0_mcw20: p@50=0.0808 (8.1s)
+  [ 59/64] reg_g5.0_l10.0_mcw50: p@50=0.0846 (8.5s)
+  [ 60/64] reg_g5.0_l10.0_mcw100: p@50=0.0877 (8.6s)
+  [ 61/64] reg_g5.0_l20.0_mcw10: p@50=0.0808 (9.0s)
+  [ 62/64] reg_g5.0_l20.0_mcw20: p@50=0.0808 (10.2s)
+  [ 63/64] reg_g5.0_l20.0_mcw50: p@50=0.0792 (9.2s)
+  [ 64/64] reg_g5.0_l20.0_mcw100: p@50=0.0846 (9.5s)
+
+======================================================================
+PHASE 5: Ensembles
+======================================================================
+
+Top 10 individual models:
+  1. feat_v1_N600: p@50=0.0900
+  2. feat_v3_N600: p@50=0.0877
+  3. reg_g0.5_l5.0_mcw100: p@50=0.0877
+  4. reg_g1.0_l5.0_mcw100: p@50=0.0877
+  5. reg_g2.0_l5.0_mcw100: p@50=0.0877
+  6. reg_g5.0_l1.0_mcw100: p@50=0.0877
+  7. reg_g5.0_l10.0_mcw100: p@50=0.0877
+  8. xgb_N400_d5_lr0.02: p@50=0.0869
+  9. feat_base_N400: p@50=0.0869
+  10. reg_g0.5_l1.0_mcw100: p@50=0.0869
+  ensemble_top3: p@50=0.0815 r@50=0.0409
+  ensemble_top5: p@50=0.0838 r@50=0.0418
+  ensemble_top7: p@50=0.0885 r@50=0.0430
+  rank_ensemble_top3: p@50=0.0815 r@50=0.0406
+  rank_ensemble_top5: p@50=0.0831 r@50=0.0414
+
+======================================================================
+PHASE 6: Test set evaluation (best model)
+======================================================================
+Best overall: feat_v1_N600 → val p@50=0.0900
+  Test: p@50=0.0531 r@50=0.1803
+
+======================================================================
+FINAL RESULTS
+======================================================================
+Total experiments: 155
+Total time: 1716s (28.6 min)
+
+Naive baseline:  p@50 = 0.0738
+
+Top 15 models:
+   1. feat_v1_N600: p@50=0.0900 r@50=0.0414 (+21.9% vs naive)
+   2. ensemble_top7: p@50=0.0885 r@50=0.0430 (+19.8% vs naive)
+   3. feat_v3_N600: p@50=0.0877 r@50=0.0418 (+18.8% vs naive)
+   4. reg_g0.5_l5.0_mcw100: p@50=0.0877 r@50=0.0428 (+18.7% vs naive)
+   5. reg_g1.0_l5.0_mcw100: p@50=0.0877 r@50=0.0431 (+18.7% vs naive)
+   6. reg_g2.0_l5.0_mcw100: p@50=0.0877 r@50=0.0431 (+18.7% vs naive)
+   7. reg_g5.0_l1.0_mcw100: p@50=0.0877 r@50=0.0428 (+18.7% vs naive)
+   8. reg_g5.0_l10.0_mcw100: p@50=0.0877 r@50=0.0429 (+18.7% vs naive)
+   9. xgb_N400_d5_lr0.02: p@50=0.0869 r@50=0.0431 (+17.7% vs naive)
+  10. feat_base_N400: p@50=0.0869 r@50=0.0431 (+17.7% vs naive)
+  11. reg_g0.5_l1.0_mcw100: p@50=0.0869 r@50=0.0427 (+17.7% vs naive)
+  12. reg_g0.5_l10.0_mcw100: p@50=0.0869 r@50=0.0428 (+17.7% vs naive)
+  13. reg_g1.0_l1.0_mcw100: p@50=0.0869 r@50=0.0427 (+17.7% vs naive)
+  14. reg_g2.0_l20.0_mcw20: p@50=0.0869 r@50=0.0428 (+17.7% vs naive)
+  15. reg_g5.0_l5.0_mcw100: p@50=0.0869 r@50=0.0433 (+17.7% vs naive)
+
+BEST: feat_v1_N600
+  Val precision@50:  0.0900
+  Val recall@50:     0.0414
+  Test precision@50: 0.0531
+  Test recall@50:    0.1803
+---
+precision_at_50:  0.090000
+recall_at_50:     0.041445
+weeks_evaluated:  26
+training_seconds: 1716.4
+total_seconds:    1716.4
+peak_memory_mb:   0
+num_params:       0
+num_steps:        155

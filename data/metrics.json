@@ -1,0 +1,399 @@
+{
+  "eval_date": "2026-03-13 15:35",
+  "split": "val",
+  "model": "retrained_best_config",
+  "K": 50,
+  "total_cells": 40000,
+  "bands": {
+    "overall": {
+      "weeks": 26,
+      "weeks_with_fires": 26,
+      "p_at_50": 0.078462,
+      "avg_fires_per_week": 239.8,
+      "fires_intercepted": 102,
+      "concentration": 13.1
+    },
+    "season_w1_20": {
+      "weeks": 20,
+      "weeks_with_fires": 20,
+      "p_at_50": 0.098,
+      "avg_fires_per_week": 309.6,
+      "fires_intercepted": 98,
+      "concentration": 12.7
+    },
+    "peak_w5_17": {
+      "weeks": 13,
+      "weeks_with_fires": 13,
+      "p_at_50": 0.103077,
+      "avg_fires_per_week": 417.4,
+      "fires_intercepted": 67,
+      "concentration": 9.9
+    },
+    "hot_peak_w6_12": {
+      "weeks": 7,
+      "weeks_with_fires": 7,
+      "p_at_50": 0.168571,
+      "avg_fires_per_week": 626.7,
+      "fires_intercepted": 59,
+      "concentration": 10.8
+    },
+    "monsoon_w21_plus": {
+      "weeks": 6,
+      "weeks_with_fires": 6,
+      "p_at_50": 0.013333,
+      "avg_fires_per_week": 7.0,
+      "fires_intercepted": 4,
+      "concentration": 76.2
+    }
+  },
+  "naive_bands": {
+    "overall": {
+      "weeks": 26,
+      "weeks_with_fires": 26,
+      "p_at_50": 0.075385,
+      "avg_fires_per_week": 239.8,
+      "fires_intercepted": 98,
+      "concentration": 12.6
+    },
+    "season_w1_20": {
+      "weeks": 20,
+      "weeks_with_fires": 20,
+      "p_at_50": 0.094,
+      "avg_fires_per_week": 309.6,
+      "fires_intercepted": 94,
+      "concentration": 12.1
+    },
+    "peak_w5_17": {
+      "weeks": 13,
+      "weeks_with_fires": 13,
+      "p_at_50": 0.093846,
+      "avg_fires_per_week": 417.4,
+      "fires_intercepted": 61,
+      "concentration": 9.0
+    },
+    "hot_peak_w6_12": {
+      "weeks": 7,
+      "weeks_with_fires": 7,
+      "p_at_50": 0.125714,
+      "avg_fires_per_week": 626.7,
+      "fires_intercepted": 44,
+      "concentration": 8.0
+    },
+    "monsoon_w21_plus": {
+      "weeks": 6,
+      "weeks_with_fires": 6,
+      "p_at_50": 0.013333,
+      "avg_fires_per_week": 7.0,
+      "fires_intercepted": 4,
+      "concentration": 76.2
+    }
+  },
+  "per_week": [
+    {
+      "year": 2025,
+      "week": 1,
+      "n_fires": 134,
+      "n_cells": 40000,
+      "hits": 7,
+      "p_at_50": 0.14,
+      "r_at_50": 0.052239
+    },
+    {
+      "year": 2025,
+      "week": 2,
+      "n_fires": 112,
+      "n_cells": 40000,
+      "hits": 4,
+      "p_at_50": 0.08,
+      "r_at_50": 0.035714
+    },
+    {
+      "year": 2025,
+      "week": 3,
+      "n_fires": 87,
+      "n_cells": 40000,
+      "hits": 7,
+      "p_at_50": 0.14,
+      "r_at_50": 0.08046
+    },
+    {
+      "year": 2025,
+      "week": 4,
+      "n_fires": 231,
+      "n_cells": 40000,
+      "hits": 6,
+      "p_at_50": 0.12,
+      "r_at_50": 0.025974
+    },
+    {
+      "year": 2025,
+      "week": 5,
+      "n_fires": 220,
+      "n_cells": 40000,
+      "hits": 3,
+      "p_at_50": 0.06,
+      "r_at_50": 0.013636
+    },
+    {
+      "year": 2025,
+      "week": 6,
+      "n_fires": 432,
+      "n_cells": 40000,
+      "hits": 9,
+      "p_at_50": 0.18,
+      "r_at_50": 0.020833
+    },
+    {
+      "year": 2025,
+      "week": 7,
+      "n_fires": 545,
+      "n_cells": 40000,
+      "hits": 10,
+      "p_at_50": 0.2,
+      "r_at_50": 0.018349
+    },
+    {
+      "year": 2025,
+      "week": 8,
+      "n_fires": 519,
+      "n_cells": 40000,
+      "hits": 3,
+      "p_at_50": 0.06,
+      "r_at_50": 0.00578
+    },
+    {
+      "year": 2025,
+      "week": 9,
+      "n_fires": 677,
+      "n_cells": 40000,
+      "hits": 6,
+      "p_at_50": 0.12,
+      "r_at_50": 0.008863
+    },
+    {
+      "year": 2025,
+      "week": 10,
+      "n_fires": 1141,
+      "n_cells": 40000,
+      "hits": 19,
+      "p_at_50": 0.38,
+      "r_at_50": 0.016652
+    },
+    {
+      "year": 2025,
+      "week": 11,
+      "n_fires": 695,
+      "n_cells": 40000,
+      "hits": 7,
+      "p_at_50": 0.14,
+      "r_at_50": 0.010072
+    },
+    {
+      "year": 2025,
+      "week": 12,
+      "n_fires": 378,
+      "n_cells": 40000,
+      "hits": 5,
+      "p_at_50": 0.1,
+      "r_at_50": 0.013228
+    },
+    {
+      "year": 2025,
+      "week": 13,
+      "n_fires": 345,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 14,
+      "n_fires": 154,
+      "n_cells": 40000,
+      "hits": 1,
+      "p_at_50": 0.02,
+      "r_at_50": 0.006494
+    },
+    {
+      "year": 2025,
+      "week": 15,
+      "n_fires": 132,
+      "n_cells": 40000,
+      "hits": 2,
+      "p_at_50": 0.04,
+      "r_at_50": 0.015152
+    },
+    {
+      "year": 2025,
+      "week": 16,
+      "n_fires": 94,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 17,
+      "n_fires": 94,
+      "n_cells": 40000,
+      "hits": 2,
+      "p_at_50": 0.04,
+      "r_at_50": 0.021277
+    },
+    {
+      "year": 2025,
+      "week": 18,
+      "n_fires": 72,
+      "n_cells": 40000,
+      "hits": 4,
+      "p_at_50": 0.08,
+      "r_at_50": 0.055556
+    },
+    {
+      "year": 2025,
+      "week": 19,
+      "n_fires": 79,
+      "n_cells": 40000,
+      "hits": 3,
+      "p_at_50": 0.06,
+      "r_at_50": 0.037975
+    },
+    {
+      "year": 2025,
+      "week": 20,
+      "n_fires": 51,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 21,
+      "n_fires": 1,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 22,
+      "n_fires": 3,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 23,
+      "n_fires": 25,
+      "n_cells": 40000,
+      "hits": 2,
+      "p_at_50": 0.04,
+      "r_at_50": 0.08
+    },
+    {
+      "year": 2025,
+      "week": 24,
+      "n_fires": 6,
+      "n_cells": 40000,
+      "hits": 1,
+      "p_at_50": 0.02,
+      "r_at_50": 0.166667
+    },
+    {
+      "year": 2025,
+      "week": 25,
+      "n_fires": 4,
+      "n_cells": 40000,
+      "hits": 0,
+      "p_at_50": 0.0,
+      "r_at_50": 0.0
+    },
+    {
+      "year": 2025,
+      "week": 26,
+      "n_fires": 3,
+      "n_cells": 40000,
+      "hits": 1,
+      "p_at_50": 0.02,
+      "r_at_50": 0.333333
+    }
+  ],
+  "top_features": [
+    [
+      "fire_freq",
+      5608.7353515625
+    ],
+    [
+      "fwi_mean",
+      3372.131103515625
+    ],
+    [
+      "bui_mean",
+      2024.8681640625
+    ],
+    [
+      "fire_radius_5km_2w",
+      1400.4447021484375
+    ],
+    [
+      "fire_history_1yr",
+      1084.65673828125
+    ],
+    [
+      "vpd_mean",
+      430.718505859375
+    ],
+    [
+      "ffmc_mean",
+      365.2725830078125
+    ],
+    [
+      "week_sin",
+      340.51800537109375
+    ],
+    [
+      "week_cos",
+      275.60107421875
+    ],
+    [
+      "dmc_mean",
+      260.1521301269531
+    ],
+    [
+      "fire_neighbor_1w",
+      189.45228576660156
+    ],
+    [
+      "fire_neighbor_2w",
+      167.55409240722656
+    ],
+    [
+      "lon",
+      162.5498809814453
+    ],
+    [
+      "ndvi_diff_4w",
+      150.1752166748047
+    ],
+    [
+      "pop_within_5km",
+      143.21084594726562
+    ]
+  ],
+  "pitch_claims": {
+    "area_reduction": "800x (40000 cells -> 50 flagged, arithmetic)",
+    "concentration_peak": "9.9x",
+    "fires_intercepted_season": 98,
+    "fires_intercepted_peak": 67,
+    "p_at_50_overall": 0.078462,
+    "p_at_50_season": 0.098,
+    "p_at_50_peak": 0.103077,
+    "p_at_50_hot_peak": 0.168571
+  }
+}

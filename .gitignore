@@ -1,11 +1,32 @@
+# Raw data caches (17GB+ — download via scripts)
 cache/
-data/
-grid/
-baselines/
+
+# Processed datasets (3.4GB — rebuild via prepare.py)
+data/*.parquet
+
+# Logs
+*.log
+
+# Sweep runs
 runs/
 results.tsv
-run.log
-*.log
-*.pyc
+
+# Python
 __pycache__/
+*.pyc
+*.pyo
 .ipynb_checkpoints/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+*.key

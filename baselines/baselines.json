@@ -1,0 +1,32 @@
+{
+  "ndvi_threshold": {
+    "precision_at_50": 0.0017391304347826088,
+    "recall_at_50": 0.00031923655018339996,
+    "weeks": 23
+  },
+  "temperature": {
+    "precision_at_50": 0.006086956521739131,
+    "recall_at_50": 0.0014858211473356396,
+    "weeks": 23
+  },
+  "vpd": {
+    "precision_at_50": 0.002608695652173913,
+    "recall_at_50": 0.0005440557649767546,
+    "weeks": 23
+  },
+  "climatology": {
+    "precision_at_50": 0.03304347826086956,
+    "recall_at_50": 0.012831526500390595,
+    "weeks": 23
+  },
+  "composite_rule": {
+    "precision_at_50": 0.0034782608695652175,
+    "recall_at_50": 0.0007971773208490953,
+    "weeks": 23
+  },
+  "xgboost": {
+    "precision_at_50": 0.044347826086956525,
+    "recall_at_50": 0.017879897294176682,
+    "weeks": 23
+  }
+}

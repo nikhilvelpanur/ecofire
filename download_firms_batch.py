@@ -20,11 +20,37 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+try:
+    import boto3
+    S3_ENABLED = True
+except ImportError:
+    S3_ENABLED = False
+
 MAP_KEY = os.environ.get("FIRMS_MAP_KEY", "923f42b824dd3bed03d33c29d440d07c")
 AREA = "73.8,11.3,78.7,18.6"  # Karnataka bbox (west,south,east,north)
 CACHE_DIR = Path("cache/firms")
 BATCH_DAYS = 5  # FIRMS API max
 SOURCE = "VIIRS_SNPP_SP"  # Standard Product for historical data
+
+# S3 data lake
+S3_BUCKET = "en-geodata-lake-01"
+S3_PREFIX = "fire/raw/firms"
+
+
+def push_to_s3(local_path, s3_key):
+    """Upload file to S3 data lake if boto3 is available."""
+    if not S3_ENABLED:
+        return
+    try:
+        s3 = boto3.client("s3", region_name="us-east-1")
+        s3.head_object(Bucket=S3_BUCKET, Key=s3_key)
+    except Exception:
+        try:
+            s3 = boto3.client("s3", region_name="us-east-1")
+            s3.upload_file(str(local_path), S3_BUCKET, s3_key)
+            print(f"    → S3: {s3_key}")
+        except Exception as e:
+            print(f"    → S3 upload failed: {e}")
 
 
 def download_batch(start_date, days, source=SOURCE):
@@ -108,6 +134,7 @@ def download_year(year):
         combined = pd.concat(all_data, ignore_index=True)
         combined.to_csv(year_file, index=False)
         print(f"  {year}: {len(combined):,} fires ({batches} batches, {errors} errors)")
+        push_to_s3(year_file, f"{S3_PREFIX}/{year_file.name}")
         return combined
     else:
         print(f"  {year}: 0 fires ({batches} batches, {errors} errors)")
@@ -127,6 +154,7 @@ def main():
             out = CACHE_DIR / "viirs_karnataka_recent.csv"
             df.to_csv(out, index=False)
             print(f"  {len(df):,} fires saved to {out}")
+            push_to_s3(out, f"{S3_PREFIX}/viirs_karnataka_recent.csv")
         return
 
     years = [args.year] if args.year else list(range(2020, 2027))
@@ -145,6 +173,7 @@ def main():
         combined = pd.concat(all_fires, ignore_index=True)
         combined_file = CACHE_DIR / "viirs_karnataka_all.csv"
         combined.to_csv(combined_file, index=False)
+        push_to_s3(combined_file, f"{S3_PREFIX}/viirs_karnataka_all.csv")
 
         combined["acq_date"] = pd.to_datetime(combined["acq_date"])
         yearly = combined.groupby(combined["acq_date"].dt.year).size()

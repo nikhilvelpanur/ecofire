@@ -33,8 +33,17 @@ image = (
         "scikit-learn>=1.3",
         "xgboost>=2.0",
         "lightgbm>=4.0",
+        "boto3>=1.36",
     )
 )
+
+# S3 data lake config (optional — only used by sync_s3_to_volume and train)
+S3_BUCKET = "en-geodata-lake-01"
+S3_TRAINING_PREFIX = "fire/processed/training"
+try:
+    aws_secret = modal.Secret.from_name("aws-credentials")
+except Exception:
+    aws_secret = None
 
 
 def upload_data():
@@ -69,6 +78,46 @@ def upload_data():
     print("Upload complete.")
 
 
+def _sync_s3_to_volume():
+    """Download training data from S3 data lake to Modal volume. Call inside a Modal function."""
+    import boto3
+
+    s3 = boto3.client("s3", region_name="us-east-1")
+    paginator = s3.get_paginator("list_objects_v2")
+
+    synced = 0
+    for page in paginator.paginate(Bucket=S3_BUCKET, Prefix=S3_TRAINING_PREFIX):
+        for obj in page.get("Contents", []):
+            key = obj["Key"]
+            fname = key.split("/")[-1]
+            if not fname:
+                continue
+            local_path = os.path.join(VOLUME_PATH, "data", fname)
+
+            # Skip if already exists with same size
+            if os.path.exists(local_path) and os.path.getsize(local_path) == obj["Size"]:
+                continue
+
+            os.makedirs(os.path.dirname(local_path), exist_ok=True)
+            print(f"  Downloading {key} → {local_path}")
+            s3.download_file(S3_BUCKET, key, local_path)
+            synced += 1
+
+    volume.commit()
+    print(f"S3 sync complete: {synced} files updated")
+    return synced
+
+
+@app.function(
+    image=image,
+    timeout=120,
+    volumes={VOLUME_PATH: volume},
+)
+def sync_s3_to_volume():
+    """Standalone sync: download training data from S3 to Modal volume."""
+    return _sync_s3_to_volume()
+
+
 @app.function(
     image=image,
     gpu="T4",
@@ -76,8 +125,10 @@ def upload_data():
     volumes={VOLUME_PATH: volume},
 )
 def train():
-    """Run train.py on GPU."""
+    """Run train.py on GPU. Syncs from S3 first."""
     import subprocess
+
+    _sync_s3_to_volume()
 
     os.chdir(VOLUME_PATH)
     sys.path.insert(0, VOLUME_PATH)
@@ -102,8 +153,8 @@ def train():
 
 @app.function(
     image=image,
-    gpu="T4",
-    timeout=7200,    # 2 hours for overnight sweep
+    gpu="A10G",
+    timeout=14400,   # 4 hours for sweep
     volumes={VOLUME_PATH: volume},
 )
 def sweep():
@@ -115,7 +166,7 @@ def sweep():
 
     result = subprocess.run(
         ["python", "-u", "train.py"],
-        capture_output=True, text=True, timeout=7100,
+        capture_output=True, text=True, timeout=14000,
         cwd=VOLUME_PATH,
     )
 
